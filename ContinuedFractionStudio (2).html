@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Continued Fraction Studio</title>
 <meta name="theme-color" content="#b4411a">
 <meta name="description" content="Hear the structure of a continued fraction: count its terms, hear its patterns, and listen to its convergents close in.">
@@ -24,7 +26,7 @@
 /* Layout idea: a blackboard-like lesson. The formula on top, the picture that the music draws in the middle,
    the convergents table at the side. One control bar. Each note corresponds to something visible. */
 :root{
-  --bg:#f4f3ef; --panel:#ffffff; --ink:#1d232b; --muted:#6a7380; --line:#e2e1db; --soft:#f8f7f4;
+  --bg:#f4f3ef; --panel:#ffffff; --ink:#1d232b; --muted:#5d6672; --line:#e2e1db; --soft:#f8f7f4;
   --accent:#b4411a; --accent-soft:#f3d9cc; --blue:#2458a6; --blue-soft:#dbe6f6; --ok:#1f7a55;
   --display:"Roboto", "Helvetica Neue", Arial, sans-serif; --body:"Roboto", "Helvetica Neue", Arial, sans-serif; --mono:SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   color-scheme: light;
@@ -148,7 +150,7 @@ textarea{width:100%;min-height:60px;font:12px var(--mono);border:1px solid var(-
     <p class="sub">A continued fraction writes a number as a₀ + 1/(a₁ + 1/(a₂ + …)).</p>
   </header>
 
-  <div class="controls" role="toolbar" aria-label="Controls">
+  <div class="controls" role="region" aria-label="Player controls">
     <button class="numbtn" id="numBtn" title="Choose a number, formula or function">π ▾</button>
     <div class="seg" role="group" aria-label="What to listen for">
       <button data-lens="shape" aria-pressed="true">Term = pitch</button>
@@ -183,25 +185,27 @@ textarea{width:100%;min-height:60px;font:12px var(--mono);border:1px solid var(-
   <main>
     <section class="card" aria-label="The number and its picture">
       <div class="formula">
-        <div class="eq" id="eq" aria-live="off"></div>
+        <div class="eq" id="eq" aria-live="off" tabindex="0" role="group" aria-label="Continued fraction"></div>
         <div class="val" id="val"></div>
       </div>
       <div class="say" id="say" aria-live="polite"></div>
       <div class="scalestrip" id="scaleStrip" aria-label="Notes of the scale"></div>
-      <canvas id="viz" aria-label="Picture of the continued fraction"></canvas>
+      <canvas id="viz" role="img" aria-label="Picture of the continued fraction"></canvas>
       <div class="lens-note" id="lensNote"></div>
-      <canvas id="timeline" aria-label="Timeline: one block per term"></canvas>
+      <canvas id="timeline" role="img" aria-label="Timeline: one block per term"></canvas>
     </section>
     <aside class="card side" aria-labelledby="convH">
       <div class="voices" id="voices"></div>
       <p class="note" id="voicesNote" hidden></p>
       <h2 id="convH">Convergents pₙ/qₙ</h2>
       <p class="note" id="convNote"></p>
-      <div class="tablewrap"><table class="ctable"><thead><tr><th>n</th><th>aₙ</th><th title="correct digits">digits</th><th>pₙ/qₙ</th></tr></thead><tbody id="ctbody"></tbody></table></div>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Convergents table"><table class="ctable"><thead><tr><th>n</th><th>aₙ</th><th title="correct digits">digits</th><th>pₙ/qₙ</th></tr></thead><tbody id="ctbody"></tbody></table></div>
     </aside>
   </main>
 
 </div>
+
+<footer style="max-width:1100px;margin:24px auto 32px;padding:0 16px;font-size:14px;color:var(--muted)"><p style="margin:0 0 6px"><a href="index.html" style="color:inherit">Back to Joana Carbajal-Moreno's site</a> · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a> · <a href="accessibility.html" style="color:inherit">Accessibility</a></p><p style="margin:0">Math2Music by Joana Carbajal-Moreno and Sharareh Sayyad. Saved songs stay in your browser only. Fonts: Roboto (Apache 2.0). Video export: webm-muxer (MIT). Many instrument samples come from VSCO 2 Community Edition and the Versilian Community Sample Library (CC0).</p></footer>
 
 <dialog id="pickDlg" aria-labelledby="pickH">
   <div class="dlg">
