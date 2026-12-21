@@ -1,1 +1,37 @@
+# This repository is public and published by GitHub Pages: anything committed
+# here can be read by anyone. Keep secrets and personal files out of it.
+
+# OS and editor clutter
 .DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets and credentials (never commit these)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*
+service-account*.json
+.npmrc
+
+# Dependencies and build output (if a build tool is ever added)
+node_modules/
+dist/
+.cache/
+*.log
+
+# Private drafts: put anything you do not want published in a folder named private/
+private/
+drafts/
+grades/
+*roster*
+*gradebook*
